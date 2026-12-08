@@ -836,16 +836,39 @@
   }
 
   .hero-visual .photo-img {
-    object-position: center 56%;
+    object-position: center;
+  }
+
+  /* Whole-tray hero: the photo sits fully inside the frame, with a soft blurred fill behind it */
+  .hero-visual .photo-img-fit {
+    object-fit: contain;
+  }
+
+  .hero-visual .photo-img-fill {
+    object-fit: cover;
+    filter: blur(24px) brightness(0.52) saturate(1.08);
+    transform: scale(1.16);
   }
 
   .hero-visual:hover .photo-img {
     transform: scale(1.03);
   }
 
+  .hero-visual:hover .photo-img-fit {
+    transform: scale(1.015);
+  }
+
+  .hero-visual:hover .photo-img-fill {
+    transform: scale(1.18);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .hero-visual:hover .photo-img {
+    .hero-visual:hover .photo-img,
+    .hero-visual:hover .photo-img-fit {
       transform: none;
+    }
+    .hero-visual:hover .photo-img-fill {
+      transform: scale(1.16);
     }
   }
 
@@ -2024,11 +2047,19 @@ ia (min-width: 900px) {
               <path d="M146 86 L156 76 L166 86 L156 96 Z" stroke-width="1.8" stroke-opacity=".85"/>
             </svg>
           </div>
-          <!-- OWNER MEDIA: Replace src with a real charcoal grill or storefront photo -->
+          <!-- OWNER MEDIA: whole-tray hero photo, one of the restaurant's own trays -->
           <img
-            class="photo-img"
-            src="public/menu/1-hero-grill.jpg"
-            alt="صينية مشويات من جزاره ومشويات المدينة المنورة"
+            class="photo-img photo-img-fill"
+            src="public/menu/4-qadiya.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="sync"
+            referrerpolicy="no-referrer">
+          <img
+            class="photo-img photo-img-fit"
+            src="public/menu/4-qadiya.jpg"
+            alt="صينية القاضية من جزاره ومشويات المدينة المنورة"
             loading="eager"
             fetchpriority="high"
             decoding="sync"
@@ -2042,7 +2073,7 @@ ia (min-width: 900px) {
             </svg>
           </div>
           <div class="hero-visual-cap">
-            <span class="hero-cap-title">مشويات على الفحم الحي</span>
+            <span class="hero-cap-title">من صواني المدينة المنورة</span>
           </div>
         </div>
       </div>
