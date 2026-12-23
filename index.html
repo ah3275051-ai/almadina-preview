@@ -1389,6 +1389,44 @@
     }
   }
 
+  /* ---------- Trays Section (#trays — Facebook-priced tray sets, outside the printed menu) ---------- */
+  .trays {
+    position: relative;
+    background: var(--cream-2);
+    color: var(--text-dark);
+    padding-block: clamp(42px, 5.2vw, 62px);
+    border-top: 1px solid rgba(201, 162, 75, 0.28);
+  }
+
+  .trays-frame {
+    margin-top: clamp(18px, 3vw, 26px);
+    border: 1px solid rgba(117, 83, 20, 0.22);
+    border-radius: var(--radius-frame);
+    background: var(--paper);
+    box-shadow: 0 18px 40px -28px rgba(27, 21, 16, 0.3);
+    padding: clamp(16px, 3vw, 26px);
+  }
+
+  .trays-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px dashed rgba(117, 83, 20, 0.42);
+    background: #F4EAD6;
+    color: #52380B;
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .trays-note svg {
+    color: var(--brass-ink);
+    flex: none;
+    margin-top: 3px;
+  }
+
   /* ---------- Gallery Section (#gallery) ---------- */
   .gallery {
     background: var(--cream-2);
@@ -3054,6 +3092,138 @@ ia (min-width: 900px) {
             </a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER DATA: Tray sets with their photos and the prices the restaurant posted on its Facebook page. Kept out of the printed menu above on purpose: these are not on the official menu. -->
+  <section class="trays theme-light" id="trays" aria-labelledby="trays-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">صواني العزومات</span>
+        <h2 id="trays-title">صواني للجمعات والعزومات</h2>
+        <p>أربع صواني متكاملة بالصور، غير مدرجة في المنيو المطبوع.</p>
+      </div>
+
+      <div class="trays-frame">
+        <div class="trays-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.4"/><path d="M12 7.8h.01"/></svg>
+          <span>أسعار الصواني من صفحة المطعم على فيسبوك، وهي غير مدرجة في المنيو المطبوع بالأعلى. أسعار المنيو المطبوع هي المرجع لباقي الأصناف.</span>
+        </div>
+        <ul class="menu-ledger">
+            <li class="ledger-row">
+              <div class="ledger-thumb photo-stage">
+                <div class="photo-fallback-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
+                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
+                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
+                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
+                  </svg>
+                </div>
+                <img
+                  class="photo-img"
+                  src="public/menu/1-rinseesa.jpg"
+                  alt="صينية الرينسيسة"
+                  decoding="sync"
+                  referrerpolicy="no-referrer">
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">01</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">صينية الرينسيسة</span>
+                  </div>
+                  <p class="ledger-desc">نص مشكل، جوز حمام، بشاميل، نص مشكل محاشي، رز، سلطة، عيش.</p>
+                </div>
+              </div>
+              <span class="ledger-dots" aria-hidden="true"></span>
+              <span class="ledger-price"><strong>800 ج.م</strong></span>
+            </li>
+            <li class="ledger-row">
+              <div class="ledger-thumb photo-stage">
+                <div class="photo-fallback-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
+                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
+                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
+                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
+                  </svg>
+                </div>
+                <img
+                  class="photo-img"
+                  src="public/menu/2-mahrousa.jpg"
+                  alt="صينية المحروسة"
+                  decoding="sync"
+                  referrerpolicy="no-referrer">
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">02</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">صينية المحروسة</span>
+                  </div>
+                  <p class="ledger-desc">جوز حمام، طبق بشاميل، نص فرخة، نص مشكل محاشي، رز، سلطة، طحينة، عيش.</p>
+                </div>
+              </div>
+              <span class="ledger-dots" aria-hidden="true"></span>
+              <span class="ledger-price"><strong>650 ج.م</strong></span>
+            </li>
+            <li class="ledger-row">
+              <div class="ledger-thumb photo-stage">
+                <div class="photo-fallback-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
+                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
+                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
+                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
+                  </svg>
+                </div>
+                <img
+                  class="photo-img"
+                  src="public/menu/3-akaber.jpg"
+                  alt="صينية الأكابر"
+                  decoding="sync"
+                  referrerpolicy="no-referrer">
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">03</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">صينية الأكابر</span>
+                  </div>
+                  <p class="ledger-desc">نص فرخة، نص مشكل، جوز حمام، نص مشكل محاشي، رز، سلطة، عيش.</p>
+                </div>
+              </div>
+              <span class="ledger-dots" aria-hidden="true"></span>
+              <span class="ledger-price"><strong>999 ج.م</strong></span>
+            </li>
+            <li class="ledger-row">
+              <div class="ledger-thumb photo-stage">
+                <div class="photo-fallback-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
+                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
+                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
+                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
+                  </svg>
+                </div>
+                <img
+                  class="photo-img"
+                  src="public/menu/4-qadiya.jpg"
+                  alt="صينية القاضية"
+                  decoding="sync"
+                  referrerpolicy="no-referrer">
+              </div>
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">04</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">صينية القاضية</span>
+                  </div>
+                  <p class="ledger-desc">كيلو مشكل، فرخة مشوية، نص مشكل محاشي، رز، سلطة، عيش.</p>
+                </div>
+              </div>
+              <span class="ledger-dots" aria-hidden="true"></span>
+              <span class="ledger-price"><strong>1100 ج.م</strong></span>
+            </li>
+        </ul>
       </div>
     </div>
   </section>
