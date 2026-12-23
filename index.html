@@ -1241,6 +1241,118 @@
     }
   }
 
+  .menu-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding-bottom: 9px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(117, 83, 20, 0.26);
+  }
+
+  .menu-section-head h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.24rem, 2.8vw, 1.55rem);
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.35;
+  }
+
+  .menu-section-head span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brass-ink);
+  }
+
+  .ledger-row--text {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .ledger-row--text .ledger-item {
+    align-items: center;
+  }
+
+  .menu-prices {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .menu-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-width: 0;
+    padding: 6px 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(117, 83, 20, 0.28);
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .menu-price small {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #5F420F;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .menu-price strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .menu-prices.is-single {
+    grid-auto-columns: minmax(0, 132px);
+    justify-content: start;
+  }
+
+  .menu-price.is-none {
+    background: transparent;
+    border-style: dashed;
+  }
+
+  .menu-price.is-none strong {
+    color: var(--muted-light);
+    font-weight: 600;
+  }
+
+  .ledger-divider {
+    grid-column: 1 / -1;
+    height: 0;
+    margin: 2px 0;
+    border-top: 1px dashed rgba(117, 83, 20, 0.34);
+  }
+
+  @media (min-width: 520px) {
+    .ledger-row--text {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .menu-prices {
+      grid-column: auto;
+      grid-auto-columns: minmax(64px, auto);
+    }
+
+    .menu-price {
+      padding: 6px 9px;
+      border-radius: 11px;
+    }
+  }
+
   .menu-cta-bar {
     display: flex;
     flex-wrap: wrap;
@@ -2324,385 +2436,607 @@ ia (min-width: 900px) {
     </div>
   </section>
 
-  <!-- OWNER DATA: Verified menu section organized by the 2 active categories -->
+  <!-- OWNER DATA: Menu rebuilt item-for-item from the restaurant's own printed menu photo. Every section, item name, portion column and price is transcribed verbatim; nothing invented. -->
   <section class="menu theme-light" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="menu-head-row">
         <div class="sec-head">
           <span class="kicker">المنيو</span>
           <h2 id="menu-title">قائمة الطعام والأسعار</h2>
-          <p>الصواني الكبيرة والوجبات الفردية من جزاره ومشويات المدينة المنورة.</p>
+          <p>منيو المدينة المنورة كامل: المتنويات والحلويات والطواجن والأكل البلدي والحواوشي، بالأسعار الرسمية للمطعم.</p>
         </div>
       </div>
 
       <div class="menu-tabs" role="tablist" aria-label="أقسام المنيو">
-        <button type="button" class="menu-tab" role="tab" id="tab-trays" aria-controls="panel-trays" aria-selected="true" tabindex="0">الصواني الكبيرة</button>
-        <button type="button" class="menu-tab" role="tab" id="tab-meals" aria-controls="panel-meals" aria-selected="false" tabindex="-1">الوجبات الفردية</button>
+        <button type="button" class="menu-tab" role="tab" id="tab-mutanawiyat" aria-controls="panel-mutanawiyat" aria-selected="true" tabindex="0">المتنويات</button>
+        <button type="button" class="menu-tab" role="tab" id="tab-halawiyat" aria-controls="panel-halawiyat" aria-selected="false" tabindex="-1">حلويات المتناوى</button>
+        <button type="button" class="menu-tab" role="tab" id="tab-tawagen" aria-controls="panel-tawagen" aria-selected="false" tabindex="-1">الطواجن</button>
+        <button type="button" class="menu-tab" role="tab" id="tab-baladi" aria-controls="panel-baladi" aria-selected="false" tabindex="-1">مطبخ المأكولات البدوية</button>
+        <button type="button" class="menu-tab" role="tab" id="tab-hawawshi" aria-controls="panel-hawawshi" aria-selected="false" tabindex="-1">الحواوشى</button>
       </div>
 
       <div class="menu-frame">
-        <!-- OWNER DATA: Real menu items for الصواني الكبيرة (Large trays) category -->
-        <div class="menu-panel" role="tabpanel" id="panel-trays" aria-labelledby="tab-trays" tabindex="0">
-          <div class="menu-cat-banner photo-stage">
-            <div class="photo-fallback-art" aria-hidden="true">
-              <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-linecap="round">
-                <circle cx="120" cy="120" r="92" stroke-opacity=".26" stroke-width="1"/>
-                <path d="M72 168 L168 72" stroke-width="2" stroke-opacity=".8"/>
-                <path d="M105 128 L120 113 L135 128 L120 143 Z" stroke-width="1.6" stroke-opacity=".8"/>
-              </svg>
-            </div>
-            <!-- OWNER MEDIA: Replace src with a real photo of a large gathering tray -->
-            <img
-              class="photo-img"
-              style="object-position: center 52%"
-              src="public/menu/4-big-trays.jpg"
-              alt="قسم الصواني الكبيرة — صينية مشويات من المطعم"
-              decoding="sync"
-              referrerpolicy="no-referrer">
-            <div class="photo-scrim" aria-hidden="true"></div>
-            <div class="menu-banner-copy">
-              <h3>قسم الصواني الكبيرة</h3>
-              <span>صواني متكاملة للجمعات والعزومات</span>
-            </div>
+        <div class="menu-cat-banner photo-stage">
+          <div class="photo-fallback-art" aria-hidden="true">
+            <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-linecap="round">
+              <circle cx="120" cy="120" r="92" stroke-opacity=".26" stroke-width="1"/>
+              <path d="M72 168 L168 72" stroke-width="2" stroke-opacity=".8"/>
+              <path d="M105 128 L120 113 L135 128 L120 143 Z" stroke-width="1.6" stroke-opacity=".8"/>
+            </svg>
           </div>
-
-          <ul class="menu-ledger">
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/1-rinseesa.jpg"
-                  alt="صينية الرينسيسة"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
-              <div class="ledger-item">
-                <span class="ledger-idx ltr">01</span>
-                <div class="ledger-copy">
-                  <div class="ledger-title-row">
-                    <span class="ledger-title">صينية الرينسيسة</span>
-                  </div>
-                  <p class="ledger-desc">نص مشكل، جوز حمام، بشاميل، نص مشكل محاشي، رز، سلطة، عيش.</p>
-                </div>
-              </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>800 ج.م</strong></span>
-            </li>
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/2-mahrousa.jpg"
-                  alt="صينية المحروسة"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
-              <div class="ledger-item">
-                <span class="ledger-idx ltr">02</span>
-                <div class="ledger-copy">
-                  <div class="ledger-title-row">
-                    <span class="ledger-title">صينية المحروسة</span>
-                  </div>
-                  <p class="ledger-desc">جوز حمام، طبق بشاميل، نص فرخة، نص مشكل محاشي، رز، سلطة، طحينة، عيش.</p>
-                </div>
-              </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>650 ج.م</strong></span>
-            </li>
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/3-akaber.jpg"
-                  alt="صينية الأكابر"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
-              <div class="ledger-item">
-                <span class="ledger-idx ltr">03</span>
-                <div class="ledger-copy">
-                  <div class="ledger-title-row">
-                    <span class="ledger-title">صينية الأكابر</span>
-                  </div>
-                  <p class="ledger-desc">نص فرخة، نص مشكل، جوز حمام، نص مشكل محاشي، رز، سلطة، عيش.</p>
-                </div>
-              </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>999 ج.م</strong></span>
-            </li>
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/4-qadiya.jpg"
-                  alt="صينية القاضية"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
-              <div class="ledger-item">
-                <span class="ledger-idx ltr">04</span>
-                <div class="ledger-copy">
-                  <div class="ledger-title-row">
-                    <span class="ledger-title">صينية القاضية</span>
-                  </div>
-                  <p class="ledger-desc">كيلو مشكل، فرخة مشوية، نص مشكل محاشي، رز، سلطة، عيش.</p>
-                </div>
-              </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>1100 ج.م</strong></span>
-            </li>
-          </ul>
+          <img
+            class="photo-img"
+            style="object-position: center 52%"
+            src="public/menu/4-big-trays.jpg"
+            alt="صينية مشويات من مطعم جزاره ومشويات المدينة المنورة"
+            decoding="sync"
+            referrerpolicy="no-referrer">
+          <div class="photo-scrim" aria-hidden="true"></div>
+          <div class="menu-banner-copy">
+            <h3>منيو المدينة المنورة</h3>
+            <span>الأسعار كما هي في منيو المطعم</span>
+          </div>
         </div>
-
-        <!-- OWNER DATA: الوجبات الفردية (Single meals) category -->
-        <div class="menu-panel" role="tabpanel" id="panel-meals" aria-labelledby="tab-meals" tabindex="0" hidden>
-          <div class="menu-cat-banner photo-stage">
-            <div class="photo-fallback-art" aria-hidden="true">
-              <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-linecap="round">
-                <circle cx="120" cy="120" r="92" stroke-opacity=".26" stroke-width="1"/>
-                <path d="M72 168 L168 72" stroke-width="2" stroke-opacity=".8"/>
-                <path d="M105 128 L120 113 L135 128 L120 143 Z" stroke-width="1.6" stroke-opacity=".8"/>
-              </svg>
-            </div>
-            <img
-              class="photo-img"
-              style="object-position: center 52%"
-              src="public/menu/5-single-meals.jpg"
-              alt="قسم الوجبات الفردية — وجبة مشوية من المطعم"
-              decoding="sync"
-              referrerpolicy="no-referrer">
-            <div class="photo-scrim" aria-hidden="true"></div>
-            <div class="menu-banner-copy">
-              <h3>قسم الوجبات الفردية</h3>
-              <span>وجبات مشوية متكاملة لفرد واحد</span>
-            </div>
+        <div class="menu-panel" role="tabpanel" id="panel-mutanawiyat" aria-labelledby="tab-mutanawiyat" tabindex="0">
+          <div class="menu-section-head">
+            <h3>المتنويات</h3>
+            <span>الأسعار بالجنيه المصري</span>
           </div>
-
           <ul class="menu-ledger">
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-          
-          <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/5-shish.jpg"
-                  alt="وجبة الشيش الذهبي"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
+            <li class="ledger-row ledger-row--text is-first">
               <div class="ledger-item">
                 <span class="ledger-idx ltr">01</span>
                 <div class="ledger-copy">
                   <div class="ledger-title-row">
-                    <span class="ledger-title">وجبة الشيش الذهبي</span>
+                    <span class="ledger-title">روزيف</span>
                   </div>
-                  <p class="ledger-desc">ربع شيش طاووق فراخ، سلطة، طحينة، عيش.</p>
                 </div>
               </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>120 ج.م</strong></span>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>190</strong></span><span class="menu-price"><small>1/2</small><strong>375</strong></span><span class="menu-price"><small>ل</small><strong>750</strong></span></div>
             </li>
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/6-pasha.jpg"
-                  alt="وجبة الباشا"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
+            <li class="ledger-row ledger-row--text">
               <div class="ledger-item">
                 <span class="ledger-idx ltr">02</span>
                 <div class="ledger-copy">
                   <div class="ledger-title-row">
-                    <span class="ledger-title">وجبة الباشا</span>
+                    <span class="ledger-title">فلتو</span>
                   </div>
-                  <p class="ledger-desc">ربع فرخة، 2 صوابع كفتة، سلطة وطحينة، عيش ورز.</p>
                 </div>
               </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>130 ج.م</strong></span>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>190</strong></span><span class="menu-price"><small>1/2</small><strong>375</strong></span><span class="menu-price"><small>ل</small><strong>750</strong></span></div>
             </li>
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/7-asyakh.jpg"
-                  alt="وجبة اسياخ السعادة"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
+            <li class="ledger-row ledger-row--text">
               <div class="ledger-item">
                 <span class="ledger-idx ltr">03</span>
                 <div class="ledger-copy">
                   <div class="ledger-title-row">
-                    <span class="ledger-title">وجبة اسياخ السعادة</span>
+                    <span class="ledger-title">ريتزل ضالى</span>
                   </div>
-                  <p class="ledger-desc">6 صوابع كفتة، سلطة وطحينة، عيش ورز.</p>
                 </div>
               </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>140 ج.م</strong></span>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>215</strong></span><span class="menu-price"><small>1/2</small><strong>425</strong></span><span class="menu-price"><small>ل</small><strong>850</strong></span></div>
             </li>
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/8-moallem.jpg"
-                  alt="وجبة المعلم"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
+            <li class="ledger-row ledger-row--text">
               <div class="ledger-item">
                 <span class="ledger-idx ltr">04</span>
                 <div class="ledger-copy">
                   <div class="ledger-title-row">
-                    <span class="ledger-title">وجبة المعلم</span>
+                    <span class="ledger-title">كباب</span>
                   </div>
-                  <p class="ledger-desc">ربع فرخة، 2 صوابع كفتة، شريحة لحمة روزيف، سلطة وطحينة، عيش ورز.</p>
                 </div>
               </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>200 ج.م</strong></span>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>210</strong></span><span class="menu-price"><small>1/2</small><strong>420</strong></span><span class="menu-price"><small>ل</small><strong>840</strong></span></div>
             </li>
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/9-keif.jpg"
-                  alt="وجبة الكيف"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
+            <li class="ledger-row ledger-row--text">
               <div class="ledger-item">
                 <span class="ledger-idx ltr">05</span>
                 <div class="ledger-copy">
                   <div class="ledger-title-row">
-                    <span class="ledger-title">وجبة الكيف</span>
+                    <span class="ledger-title">كفتة</span>
                   </div>
-                  <p class="ledger-desc">ربع مشكل، سلطة وطحينة، عيش ورز.</p>
                 </div>
               </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>210 ج.م</strong></span>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>150</strong></span><span class="menu-price"><small>1/2</small><strong>300</strong></span><span class="menu-price"><small>ل</small><strong>600</strong></span></div>
             </li>
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/10-hareef.jpg"
-                  alt="وجبة الحريف"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
+            <li class="ledger-row ledger-row--text">
               <div class="ledger-item">
                 <span class="ledger-idx ltr">06</span>
                 <div class="ledger-copy">
                   <div class="ledger-title-row">
-                    <span class="ledger-title">وجبة الحريف</span>
+                    <span class="ledger-title">كفتة شامى</span>
                   </div>
-                  <p class="ledger-desc">نص فرخة، 4 صوابع كفتة، سلطة وطحينة، عيش ورز.</p>
                 </div>
               </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>245 ج.م</strong></span>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>155</strong></span><span class="menu-price"><small>1/2</small><strong>310</strong></span><span class="menu-price"><small>ل</small><strong>620</strong></span></div>
             </li>
-            <li class="ledger-row">
-              <div class="ledger-thumb photo-stage">
-                <div class="photo-fallback-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round">
-                    <circle cx="32" cy="32" r="24" stroke-opacity=".35" stroke-width="1.5"/>
-                    <path d="M22 42 L42 22" stroke-width="2" stroke-opacity=".75"/>
-                    <path d="M27 32 L32 27 L37 32 L32 37 Z" stroke-width="1.6" stroke-opacity=".75"/>
-                  </svg>
-                </div>
-                <img
-                  class="photo-img"
-                  src="public/menu/11-shabaa.jpg"
-                  alt="وجبة الشبع"
-                  decoding="sync"
-                  referrerpolicy="no-referrer">
-              </div>
+            <li class="ledger-row ledger-row--text">
               <div class="ledger-item">
                 <span class="ledger-idx ltr">07</span>
                 <div class="ledger-copy">
                   <div class="ledger-title-row">
-                    <span class="ledger-title">وجبة الشبع</span>
+                    <span class="ledger-title">طرب</span>
                   </div>
-                  <p class="ledger-desc">نص فرخة، 4 صوابع كفتة، 2 شريحة لحمة، سلطة وطحينة، عيش ورز.</p>
                 </div>
               </div>
-              <span class="ledger-dots" aria-hidden="true"></span>
-              <span class="ledger-price"><strong>340 ج.م</strong></span>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>165</strong></span><span class="menu-price"><small>1/2</small><strong>325</strong></span><span class="menu-price"><small>ل</small><strong>650</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">08</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">سجق</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>155</strong></span><span class="menu-price"><small>1/2</small><strong>310</strong></span><span class="menu-price"><small>ل</small><strong>620</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">09</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">برجر</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>155</strong></span><span class="menu-price"><small>1/2</small><strong>310</strong></span><span class="menu-price"><small>ل</small><strong>620</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">10</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">كبدة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>155</strong></span><span class="menu-price"><small>1/2</small><strong>310</strong></span><span class="menu-price"><small>ل</small><strong>620</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">11</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">منتكل لحوم</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>175</strong></span><span class="menu-price"><small>1/2</small><strong>350</strong></span><span class="menu-price"><small>ل</small><strong>700</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">12</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">ميكس لحوم</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price is-none"><small>1/4</small><strong>—</strong></span><span class="menu-price"><small>1/2</small><strong>390</strong></span><span class="menu-price"><small>ل</small><strong>780</strong></span></div>
+            </li>
+            <li class="ledger-divider" aria-hidden="true"></li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">13</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">فرخة متنوية</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>75</strong></span><span class="menu-price"><small>1/2</small><strong>150</strong></span><span class="menu-price"><small>ل</small><strong>300</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">14</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">فرخة تينيسل</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>80</strong></span><span class="menu-price"><small>1/2</small><strong>160</strong></span><span class="menu-price"><small>ل</small><strong>320</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">15</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">فرخة مخلية</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>80</strong></span><span class="menu-price"><small>1/2</small><strong>160</strong></span><span class="menu-price"><small>ل</small><strong>320</strong></span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-panel" role="tabpanel" id="panel-halawiyat" aria-labelledby="tab-halawiyat" tabindex="0" hidden>
+          <div class="menu-section-head">
+            <h3>حلويات المتناوى</h3>
+            <span>الأسعار بالجنيه المصري</span>
+          </div>
+          <ul class="menu-ledger">
+            <li class="ledger-row ledger-row--text is-first">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">01</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">كفتة مكسرات</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>170</strong></span><span class="menu-price"><small>1/2</small><strong>340</strong></span><span class="menu-price"><small>ل</small><strong>680</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">02</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">طرب مكسرات</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>185</strong></span><span class="menu-price"><small>1/2</small><strong>370</strong></span><span class="menu-price"><small>ل</small><strong>740</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">03</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">بسبوسة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>185</strong></span><span class="menu-price"><small>1/2</small><strong>370</strong></span><span class="menu-price"><small>ل</small><strong>740</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">04</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">بقلواة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>185</strong></span><span class="menu-price"><small>1/2</small><strong>370</strong></span><span class="menu-price"><small>ل</small><strong>740</strong></span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-panel" role="tabpanel" id="panel-tawagen" aria-labelledby="tab-tawagen" tabindex="0" hidden>
+          <div class="menu-section-head">
+            <h3>الطواجن</h3>
+            <span>الأسعار بالجنيه المصري</span>
+          </div>
+          <ul class="menu-ledger">
+            <li class="ledger-row ledger-row--text is-first">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">01</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">طاجن لحمة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>165</strong></span><span class="menu-price"><small>1/2</small><strong>330</strong></span><span class="menu-price"><small>ل</small><strong>660</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">02</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">طاجن كوارع</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>165</strong></span><span class="menu-price"><small>1/2</small><strong>330</strong></span><span class="menu-price"><small>ل</small><strong>660</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">03</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">طاجن عكاوى</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>150</strong></span><span class="menu-price"><small>1/2</small><strong>300</strong></span><span class="menu-price"><small>ل</small><strong>600</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">04</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">طاجن فراخ</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price is-none"><small>1/4</small><strong>—</strong></span><span class="menu-price"><small>1/2</small><strong>185</strong></span><span class="menu-price"><small>ل</small><strong>370</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">05</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">طاجن فياجرا</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/4</small><strong>165</strong></span><span class="menu-price"><small>1/2</small><strong>330</strong></span><span class="menu-price"><small>ل</small><strong>660</strong></span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-panel" role="tabpanel" id="panel-baladi" aria-labelledby="tab-baladi" tabindex="0" hidden>
+          <div class="menu-section-head">
+            <h3>مطبخ المأكولات البدوية</h3>
+            <span>الأسعار بالجنيه المصري</span>
+          </div>
+          <ul class="menu-ledger">
+            <li class="ledger-row ledger-row--text is-first">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">01</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">مكرونة مكبكة سادة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/2</small><strong>60</strong></span><span class="menu-price"><small>ل</small><strong>120</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">02</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">مكرونة مكبكة تشمبرى</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/2</small><strong>40</strong></span><span class="menu-price"><small>ل</small><strong>800</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">03</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">أرز بسمتى سادة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/2</small><strong>35</strong></span><span class="menu-price"><small>ل</small><strong>70</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">04</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">أرز أحمر تشمبرى</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/2</small><strong>400</strong></span><span class="menu-price"><small>ل</small><strong>800</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">05</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">تحميرة تشمبرى</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/2</small><strong>375</strong></span><span class="menu-price"><small>ل</small><strong>750</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">06</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">علاقة ضالى</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/2</small><strong>400</strong></span><span class="menu-price"><small>ل</small><strong>800</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">07</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">جوز حمام محشى</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>1/2</small><strong>فرد 170</strong></span><span class="menu-price"><small>ل</small><strong>340</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">08</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">طبق خضار سادة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price is-none"><small>1/2</small><strong>—</strong></span><span class="menu-price"><small>ل</small><strong>35</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">09</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">شوربة مغربى</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price is-none"><small>1/2</small><strong>—</strong></span><span class="menu-price"><small>ل</small><strong>35</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">10</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">شوربة لسان عصفور</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price is-none"><small>1/2</small><strong>—</strong></span><span class="menu-price"><small>ل</small><strong>30</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">11</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">فخار مندى حسب الطلب</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price is-none"><small>1/2</small><strong>—</strong></span><span class="menu-price is-none"><small>ل</small><strong>—</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">12</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">خروف مندى حسب الطلب بالوزن</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price is-none"><small>1/2</small><strong>—</strong></span><span class="menu-price is-none"><small>ل</small><strong>—</strong></span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-panel" role="tabpanel" id="panel-hawawshi" aria-labelledby="tab-hawawshi" tabindex="0" hidden>
+          <div class="menu-section-head">
+            <h3>الحواوشى</h3>
+            <span>الأسعار بالجنيه المصري</span>
+          </div>
+          <ul class="menu-ledger">
+            <li class="ledger-row ledger-row--text is-first">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">01</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">دواوشى عادى</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>ص</small><strong>45</strong></span><span class="menu-price"><small>ل</small><strong>90</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">02</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">دواوشى مكس</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>ص</small><strong>80</strong></span><span class="menu-price"><small>ل</small><strong>160</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">03</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">دواوشى سجق</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>ص</small><strong>80</strong></span><span class="menu-price"><small>ل</small><strong>160</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">04</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">دواوشى بسطرمة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price"><small>ص</small><strong>80</strong></span><span class="menu-price"><small>ل</small><strong>160</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">05</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">دواوشى مخصوص حسب الطلب</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices"><span class="menu-price is-none"><small>ص</small><strong>—</strong></span><span class="menu-price is-none"><small>ل</small><strong>—</strong></span></div>
+            </li>
+            <li class="ledger-divider" aria-hidden="true"></li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">06</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">سندوتش كفتة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices is-single"><span class="menu-price"><small></small><strong>50</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">07</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">سندوتش لحمة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices is-single"><span class="menu-price"><small></small><strong>60</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">08</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">سندوتش طرب</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices is-single"><span class="menu-price"><small></small><strong>65</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">09</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">سندوتش برجر على طريقتنا</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices is-single"><span class="menu-price"><small></small><strong>60</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">10</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">سندوتش برجر على طريقتنا دبل</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices is-single"><span class="menu-price"><small></small><strong>105</strong></span></div>
+            </li>
+            <li class="ledger-row ledger-row--text">
+              <div class="ledger-item">
+                <span class="ledger-idx ltr">11</span>
+                <div class="ledger-copy">
+                  <div class="ledger-title-row">
+                    <span class="ledger-title">سندوتش طرب دبل</span>
+                  </div>
+                </div>
+              </div>
+              <div class="menu-prices is-single"><span class="menu-price"><small></small><strong>120</strong></span></div>
             </li>
           </ul>
         </div>
@@ -3239,4 +3573,5 @@ ia (min-width: 900px) {
 </script>
 </body>
 </html>
+
 
