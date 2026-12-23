@@ -3193,20 +3193,36 @@ ia (min-width: 900px) {
     });
   }
 
-  /* Graceful CSS/SVG fallback if any stock photo fails to load */
+  /* Graceful CSS/SVG fallback, used only when a photo is really missing.
+     One dropped request must not leave the placeholder sitting where a real
+     photo belongs for the rest of the visit, so retry once before giving up. */
+  function showPhotoFallback(img) {
+    img.hidden = true;
+    var stage = img.closest(".photo-stage");
+    if (stage) {
+      stage.classList.add("is-fallback");
+    }
+  }
+
   function verifyImageStage(img) {
-    function activateFallback() {
-      img.hidden = true;
-      var stage = img.closest(".photo-stage");
-      if (stage) {
-        stage.classList.add("is-fallback");
+    function handleFailure() {
+      if (img.dataset.photoRetry) {
+        showPhotoFallback(img);
+        return;
       }
+      img.dataset.photoRetry = "1";
+      var src = img.getAttribute("src") || "";
+      if (!src) {
+        showPhotoFallback(img);
+        return;
+      }
+      img.setAttribute("src", src + (src.indexOf("?") === -1 ? "?" : "&") + "retry=1");
     }
 
     if (img.complete && img.naturalWidth === 0) {
-      activateFallback();
+      handleFailure();
     } else {
-      img.addEventListener("error", activateFallback);
+      img.addEventListener("error", handleFailure);
     }
   }
 
@@ -3214,12 +3230,8 @@ ia (min-width: 900px) {
   stageImages.forEach(verifyImageStage);
   window.addEventListener("load", function () {
     stageImages.forEach(function (img) {
-      if (img.complete && img.naturalWidth === 0) {
-        img.hidden = true;
-        var stage = img.closest(".photo-stage");
-        if (stage) {
-          stage.classList.add("is-fallback");
-        }
+      if (img.complete && img.naturalWidth === 0 && img.dataset.photoRetry) {
+        showPhotoFallback(img);
       }
     });
   });
